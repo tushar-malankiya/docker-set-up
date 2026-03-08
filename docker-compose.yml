@@ -1,0 +1,29 @@
+services:
+
+  backend:
+    build: ./backend
+    # ports:
+    #   - "3000:3000"
+    volumes:
+      - ./backend:/home/app
+      # - backend_node_modules:/home/app/node_modules
+    command: bash -c "npm install && npm run dev"
+    # networks:
+    #   - my-net
+    # command: npm run dev
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    # networks:
+    #   - my-net
+    # command: npm run dev
+
+# volumes:
+#   backend_node_modules:
+
+# networks:
+#   my-net:
